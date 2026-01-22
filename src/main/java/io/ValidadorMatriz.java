@@ -6,61 +6,46 @@ package io;
 
 public class ValidadorMatriz {
 
+    //Metodo que encapsula todos los metodos para validar
     public static void validar(int[][] matriz) {
         validarNoNula(matriz);
-        validarRectangular(matriz);
-        validarCuadrada(matriz);
-        validarValoresPermitidos(matriz);
+        validarIDS(matriz);
+        validarHijos(matriz);
     }
 
+    //Metodo para validar que la matriz no este nula
     private static void validarNoNula(int[][] matriz) {
-        if (matriz == null) {
-            throw new IllegalArgumentException("Error: Matriz nula.");
-        }
-        if (matriz.length == 0) {
-            throw new IllegalArgumentException("Error: Matriz sin filas.");
+        if (matriz == null || matriz.length == 0) {
+            throw new IllegalArgumentException("Error: Matriz vacia o nula.");
         }
     }
 
-    private static void validarRectangular(int[][] matriz) {
-        int columnas = matriz[0].length;
-        if (columnas == 0) {
-            throw new IllegalArgumentException("Error: Matriz sin columnas.");
-        }
-
-        for (int i = 0; i < matriz.length; i++) {
-            if (matriz[i] == null) {
-                throw new IllegalArgumentException("Error: Fila " + (i + 1) + " es nula.");
-            }
-            if (matriz[i].length != columnas) {
-                throw new IllegalArgumentException("Error: La fila " + (i + 1)
-                        + " tiene " + matriz[i].length + " columnas en lugar de " + columnas + ".");
+    //Metodo para validar que los IDs coincidan con los existentes
+    private static void validarIDS(int matriz[][]){
+        for(int i = 0; i < matriz.length; i++){
+            if(matriz[i][0] != i){
+                throw new IllegalArgumentException("El ID no coincide, ya que se espera el numero "+ i+ " y esta el numero: "+ matriz[i][0]);
             }
         }
     }
 
-    private static void validarCuadrada(int[][] matriz) {
-        if (matriz.length != matriz[0].length) {
-            throw new IllegalArgumentException("Error: La matriz no es cuadrada. Filas="
-                    + matriz.length + ", Columnas=" + matriz[0].length);
-        }
-    }
+    //Metodo para validar que los hijos existan y que esten en un rango permitido
+    private static void validarHijos(int matriz [][]){
+        int n= matriz.length;
 
-    private static void validarValoresPermitidos(int[][] matriz) {
-        for (int f = 0; f < matriz.length; f++) {
-            for (int c = 0; c < matriz[f].length; c++) {
-                int valor = matriz[f][c];
-                if (valor < 0) {
-                    throw new IllegalArgumentException(
-                            "Error: Valor negativo encontrado en (" + (f + 1) + "," + (c + 1)
-                                    + "): " + valor);
-                }
-                if (valor > 1) {
-                    throw new IllegalArgumentException(
-                            "Error: Valor inválido en (" + (f + 1) + "," + (c + 1)
-                                    + "). Solo se aceptan 0 y 1 por ahora → encontrado: " + valor);
-                }
+        for(int i = 0; i < n; i++){
+            int izq = matriz[i][2];
+            int der = matriz[i][3];
+
+            if (izq != -1 && (izq < 0 || izq >= n)) {
+                throw new IllegalArgumentException("Hijo izquierdo inválido en fila " + i);
+            }
+
+            if(der != -1 && (der < 0 || der >= n)) {
+                throw new IllegalArgumentException("Hijo derecho invalido en la fila: "+ i);
             }
         }
     }
+
+
 }
